@@ -188,13 +188,40 @@ A selection of earlier public work and learning projects, complementing my curre
 - Frontend engineering, design systems and digital commerce.
 - Developer productivity, automation and reliable software delivery.
 
+
 ## 08 / GitHub activity
 
 <div align="center">
+
   <a href="https://github.com/ThiCastroo">
-    <img src="https://github-readme-stats.vercel.app/api?username=ThiCastroo&amp;show_icons=true&amp;hide_border=false&amp;theme=transparent&amp;title_color=A64B63&amp;icon_color=A64B63&amp;include_all_commits=true" alt="Thiago Castro's GitHub activity statistics" />
+    <img
+      src="https://raw.githubusercontent.com/ThiCastroo/ThiCastroo/output/github-stats.svg"
+      alt="Thiago Castro's GitHub statistics"
+    />
   </a>
-  <p><a href="https://github.com/ThiCastroo?tab=overview">View my GitHub contribution history</a></p>
+
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/ThiCastroo/ThiCastroo/output/github-contribution-grid-snake-dark.svg"
+    />
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/ThiCastroo/ThiCastroo/output/github-contribution-grid-snake.svg"
+    />
+    <img
+      width="100%"
+      alt="GitHub contribution activity"
+      src="https://raw.githubusercontent.com/ThiCastroo/ThiCastroo/output/github-contribution-grid-snake.svg"
+    />
+  </picture>
+
+  <p>
+    <a href="https://github.com/ThiCastroo?tab=overview">
+      View my GitHub contribution history
+    </a>
+  </p>
+
 </div>
 
 *Public GitHub activity reflects only visible contributions and is not a complete measure of professional experience.*
