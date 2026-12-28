@@ -1,26 +1,66 @@
-name: Generate Datas
+
+name: Generate Profile Assets
 
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
+  schedule:
+    - cron: "0 */12 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/main.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
 
 jobs:
-  build:
-    name: Jobs to update datas
+  generate:
+    name: Generate GitHub Profile Assets
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      # Snake Animation
-      - uses: Platane/snk@master
-        id: snake-gif
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Prepare output directory
+        run: mkdir -p dist
+
+      - name: Generate GitHub statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: >-
+            username=ThiCastroo&show_icons=true&hide_rank=true&include_all_commits=true&bg_color=0D1117&title_color=D18A9E&icon_color=A64B63&text_color=C9D1D9&border_color=4C1628
+          path: dist/github-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ThiCastroo
-          svg_out_path: dist/github-contribution-grid-snake.svg
+          outputs: |
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#722F37&color_dots=#EBEDF0,#E6BAC5,#CA8194,#A64B63,#722F37
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#D18A9E&color_dots=#161B22,#4C1628,#722F37,#A64B63,#D18A9E
 
-      - uses: crazy-max/ghaction-github-pages@v2.1.3
+      - name: Validate generated assets
+        run: |
+          test -s dist/github-stats.svg
+          test -s dist/github-contribution-grid-snake.svg
+          test -s dist/github-contribution-grid-snake-dark.svg
+
+      - name: Publish profile assets
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
+          keep_history: true
+          jekyll: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  
