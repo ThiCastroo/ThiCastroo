@@ -36,7 +36,7 @@ jobs:
         with:
           card: stats
           options: >-
-            username=ThiCastroo&show_icons=true&hide_rank=true&include_all_commits=true&bg_color=0D1117&title_color=D18A9E&icon_color=A64B63&text_color=C9D1D9&border_color=4C1628
+            username=ThiCastroo&show_icons=true&hide_rank=true&include_all_commits=true&bg_color=0D1117&title_color=D18A9E&icon_color=A64B63&text_color=C9D1D9&border_color=4C1628&custom_title=Thiago%20Castro%20%7C%20GitHub%20Stats&hide=stars,contribs
           path: dist/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
