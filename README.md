@@ -1,5 +1,5 @@
 <!--
-  Thiago Castro | GitHub Profile
+  Thiago Gyorgy | GitHub Profile
   Visual identity: burgundy accent, native GitHub typography, responsive single-column layout.
   Keep professional experience separate from academic and personal projects.
   Public profile: do not include proprietary code, internal incidents or private repository links.
@@ -7,7 +7,7 @@
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:240B16,55:722F37,100:A64B63&amp;height=115&amp;section=header" width="100%" alt="" />
-  <h1>Thiago Castro</h1>
+  <h1>Thiago Gyorgy</h1>
   <p><strong>Software Developer | GIS &amp; Enterprise Systems | Web Engineering</strong></p>
   <p>Building reliable systems, thoughtful digital experiences and repeatable engineering workflows.</p>
   <a href="https://www.linkedin.com/in/thiagogyorgy"><img src="https://img.shields.io/badge/LinkedIn-Connect-722F37?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="Connect on LinkedIn" /></a>
